@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://madanlal-mohanlal-and-sons.pages.dev/sitemap.xml

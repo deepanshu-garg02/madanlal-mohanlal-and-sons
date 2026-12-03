@@ -1,0 +1,897 @@
+{
+  "categories": [
+    {
+      "id": "wire-nails",
+      "name": "Wire & Nails",
+      "hi": "तार और कील",
+      "blurb": "GI and black binding wire, wire nails, masonry nails and more."
+    },
+    {
+      "id": "screws-fasteners",
+      "name": "Screws & Fasteners",
+      "hi": "स्क्रू और फास्टनर",
+      "blurb": "Chipboard, SDS, truss-head, black and nickel screws, nut bolts, washers and anchor fasteners."
+    },
+    {
+      "id": "hand-tools",
+      "name": "Hand Tools",
+      "hi": "हैंड टूल्स",
+      "blurb": "Hammers, chisels, spanners, screwdrivers, pliers, saws and wire brushes."
+    },
+    {
+      "id": "machines",
+      "name": "Machines & Accessories",
+      "hi": "मशीन और एक्सेसरीज़",
+      "blurb": "Power tools plus the cutting wheels, discs and spares that keep them running."
+    },
+    {
+      "id": "welding-safety",
+      "name": "Welding & Safety",
+      "hi": "वेल्डिंग और सेफ्टी",
+      "blurb": "Welding rods, welding glass and work gloves."
+    },
+    {
+      "id": "door-fittings",
+      "name": "Locks & Door Fittings",
+      "hi": "ताले और फिटिंग",
+      "blurb": "Padlocks, tower bolts, door magnets and curtain brackets."
+    },
+    {
+      "id": "farming",
+      "name": "Farming Tools",
+      "hi": "खेती के औज़ार",
+      "blurb": "Phaavada, getti, kudaal and other field tools."
+    },
+    {
+      "id": "general-hardware",
+      "name": "General Hardware",
+      "hi": "जनरल हार्डवेयर",
+      "blurb": "Chains, threads, masonry tools, level pipe and everyday hardware."
+    }
+  ],
+  "products": [
+    {
+      "slug": "gi-wire",
+      "name": "GI Binding Wire",
+      "hi": "जीआई तार",
+      "category": "wire-nails",
+      "featured": true,
+      "summary": "Galvanised iron wire that resists rust, for tying, fencing, binding and general site work.",
+      "description": "Our GI (galvanised iron) wire is one of our biggest-moving lines. The zinc coating protects it from rust, so it holds up outdoors on fencing, binding, hanging and general tying work. We supply it in coils and bundles in wholesale quantities to contractors, retailers and site buyers.",
+      "variants": [
+        "Coils & bundles",
+        "All common gauges",
+        "Wholesale by weight"
+      ],
+      "uses": [
+        "Fencing and boundary tying",
+        "Binding and bundling material",
+        "Hanging and support work",
+        "General site and farm use"
+      ],
+      "images": [
+        "d:image12"
+      ]
+    },
+    {
+      "slug": "black-wire",
+      "name": "Black Binding Wire",
+      "hi": "काला तार",
+      "category": "wire-nails",
+      "featured": true,
+      "summary": "Soft annealed black wire, the standard for tying reinforcement bars (sariya) on construction sites.",
+      "description": "Black (annealed) binding wire is soft and easy to twist, which is why masons and contractors use it to tie steel bars (sariya) at every joint before concrete is poured. We keep large stock in coils and supply it in bulk for building sites and dealers.",
+      "variants": [
+        "Coils",
+        "All common gauges",
+        "Wholesale by weight"
+      ],
+      "uses": [
+        "Tying rebar / sariya",
+        "RCC and slab work",
+        "General binding on site"
+      ],
+      "images": [
+        "d:image13"
+      ]
+    },
+    {
+      "slug": "nails",
+      "name": "Nails",
+      "hi": "कील",
+      "category": "wire-nails",
+      "featured": true,
+      "summary": "Wire nails, black masonry (nakmadi) nails and chair/upholstery nails in many sizes.",
+      "description": "From bright wire nails for carpentry and shuttering to hardened black masonry nails and decorative chair nails, we stock nails in every size. Bulk buyers can take them by weight or in boxes at wholesale rates.",
+      "variants": [
+        "Wire nails, all sizes",
+        "Black masonry (nakmadi) nails",
+        "Chair / upholstery nails",
+        "Bulk boxes & by weight"
+      ],
+      "uses": [
+        "Carpentry and furniture",
+        "Shuttering and formwork",
+        "Fixing into masonry",
+        "Upholstery and finishing"
+      ],
+      "images": [
+        "d:image88",
+        "d:image106",
+        "d:image22"
+      ]
+    },
+    {
+      "slug": "chipboard-screws",
+      "name": "Chipboard Screws",
+      "hi": "चिपबोर्ड स्क्रू",
+      "category": "screws-fasteners",
+      "featured": true,
+      "summary": "Zinc-finished chipboard screws with deep threads that bite into particle board, ply and MDF. All sizes in stock.",
+      "description": "Chipboard screws have a sharp point and coarse, deep threads that grip particle board, plywood and MDF without splitting it. These are the screws carpenters use most for furniture, cabinets and wardrobes. We stock every size from brands like Matrix, in boxes and bulk cartons.",
+      "variants": [
+        "All sizes available",
+        "Zinc finish",
+        "Pozi / Phillips head",
+        "Boxes of 100 pcs & bulk cartons"
+      ],
+      "uses": [
+        "Furniture and modular cabinets",
+        "Plywood and MDF work",
+        "Wardrobes and shelving"
+      ],
+      "images": [
+        "d:image14"
+      ]
+    },
+    {
+      "slug": "sds-screws",
+      "name": "SDS Self-Drilling Screws",
+      "hi": "एसडीएस स्क्रू",
+      "category": "screws-fasteners",
+      "featured": true,
+      "summary": "Hex-head self-drilling screws that drill and fasten into metal sheets in one step. All sizes in stock.",
+      "description": "SDS (self-drilling) screws have a drill-bit tip, so they cut their own hole in metal and fasten in one step. Roofing and fabrication crews use them for sheet roofing, purlins and metal framing. Hex heads drive quickly with a nut-setter bit.",
+      "variants": [
+        "All sizes available",
+        "3/4\" · 1\" · 1.5\" · 2\" & more",
+        "Hex head, with washer",
+        "Bulk cartons"
+      ],
+      "uses": [
+        "Metal roofing sheets",
+        "Purlins and steel framing",
+        "Sheds and fabrication"
+      ],
+      "images": [
+        "p:p53_0"
+      ]
+    },
+    {
+      "slug": "truss-head-screws",
+      "name": "Truss Head Screws",
+      "hi": "ट्रस हेड स्क्रू",
+      "category": "screws-fasteners",
+      "featured": true,
+      "summary": "Wide, low-profile wafer head screws that hold sheet metal and channels flat and flush. All sizes in stock.",
+      "description": "A truss head screw has a wide, low, slightly domed head. It spreads the load over a larger area and sits almost flush, which makes it a good fit for gypsum and false-ceiling channels, aluminium sections and thin sheet metal. Self-drilling and sharp-point types are available.",
+      "variants": [
+        "All sizes available",
+        "Self-drilling tip",
+        "Sharp point",
+        "Bulk cartons"
+      ],
+      "uses": [
+        "False ceiling and drywall channels",
+        "Aluminium sections",
+        "Thin sheet metal fixing"
+      ],
+      "images": [],
+      "icon": "screw"
+    },
+    {
+      "slug": "black-screws",
+      "name": "Black Screws",
+      "hi": "काले स्क्रू",
+      "category": "screws-fasteners",
+      "featured": true,
+      "summary": "Black phosphate drywall and gypsum screws with bugle heads. All sizes in stock.",
+      "description": "Black phosphate screws are the standard for gypsum board, drywall and many wood jobs. The bugle head sinks neatly below the surface and the coating gives basic corrosion resistance. We stock all the common lengths.",
+      "variants": [
+        "All sizes available",
+        "Bugle head",
+        "Fine & coarse thread",
+        "Bulk cartons"
+      ],
+      "uses": [
+        "Gypsum / drywall boards",
+        "False ceilings",
+        "General woodwork"
+      ],
+      "images": [
+        "p:p54_0"
+      ]
+    },
+    {
+      "slug": "nickel-screws",
+      "name": "Nickel & Steel Screws",
+      "hi": "निकल / स्टील स्क्रू",
+      "category": "screws-fasteners",
+      "featured": true,
+      "summary": "Bright nickel-plated and steel wood screws for a clean finish on visible fittings. All sizes in stock.",
+      "description": "Nickel-plated and steel screws give a bright, clean finish on visible jobs like hinges, handles, tower bolts and fittings. We also keep wood screws and machine screws in all sizes.",
+      "variants": [
+        "All sizes available",
+        "Nickel / steel finish",
+        "Wood & machine screws",
+        "Bulk cartons"
+      ],
+      "uses": [
+        "Hinges and handles",
+        "Door and window fittings",
+        "Visible woodwork"
+      ],
+      "images": [
+        "p:p55_0",
+        "p:p56_0",
+        "p:p57_0"
+      ]
+    },
+    {
+      "slug": "anchor-fasteners",
+      "name": "Anchor Fasteners",
+      "hi": "फास्टनर",
+      "category": "screws-fasteners",
+      "featured": false,
+      "summary": "Bolt, nail and hook-type anchor fasteners for strong fixing into concrete and brick.",
+      "description": "Anchor fasteners expand inside a drilled hole to give a strong hold in concrete and brick. They are used for railings, machines, heavy shelves and hanging loads. Bolt, nail and hook (eye) types are in stock.",
+      "variants": [
+        "All sizes available",
+        "3\" · 4\" · 5\" · 6\" & more",
+        "Bolt / nail / hook types"
+      ],
+      "uses": [
+        "Railings and grills",
+        "Machine mounting",
+        "Heavy shelves and hanging loads"
+      ],
+      "images": [
+        "p:p58_0",
+        "p:p59_0",
+        "p:p60_0"
+      ]
+    },
+    {
+      "slug": "nut-bolts",
+      "name": "Nut Bolts",
+      "hi": "नट बोल्ट",
+      "category": "screws-fasteners",
+      "featured": true,
+      "summary": "Hex bolts, nuts and roofing bolts in all sizes, supplied loose or by weight in bulk.",
+      "description": "Nuts and bolts for fabrication, machinery, furniture and roofing work. We stock hex bolts, matching hex nuts and roofing bolts in all common sizes, including M8, M10 and M12. Buy loose for small jobs or by weight in bulk.",
+      "variants": [
+        "All sizes available",
+        "Hex bolts",
+        "Hex nuts",
+        "Roofing bolts",
+        "M8 · M10 · M12 & more"
+      ],
+      "uses": [
+        "Steel fabrication",
+        "Machinery and repair",
+        "Roofing sheets",
+        "Furniture and frames"
+      ],
+      "images": [
+        "d:image116",
+        "d:image18",
+        "d:image50"
+      ]
+    },
+    {
+      "slug": "washers",
+      "name": "Washers",
+      "hi": "वॉशर",
+      "category": "screws-fasteners",
+      "featured": true,
+      "summary": "Plain flat washers, rivet washers and grinder washers in all sizes.",
+      "description": "Washers spread the load of a nut or screw and stop it loosening. We supply plain flat washers and rivet washers in all sizes, plus spare grinder washers for models like CM4 and 6100.",
+      "variants": [
+        "All sizes available",
+        "Plain flat washers",
+        "Rivet washers",
+        "Grinder washers: CM4 / 6100"
+      ],
+      "uses": [
+        "Nut and bolt assemblies",
+        "Roofing and sheet fixing",
+        "Grinder repair"
+      ],
+      "images": [
+        "d:image17",
+        "d:image94",
+        "d:image114"
+      ]
+    },
+    {
+      "slug": "hammers",
+      "name": "Hammers",
+      "hi": "हथौड़ा",
+      "category": "hand-tools",
+      "featured": true,
+      "summary": "Sledge hammers, RCC hammers, claw and tile hammers, from light 100 g up to heavy sizes.",
+      "description": "Hammers for every trade: Sudhir sledge hammers for breaking work, RCC hammers with wooden or PVC handles for masons, claw hammers for carpenters, and rubber tile hammers for flooring. Pick up the head weight that suits your job.",
+      "variants": [
+        "Sudhir sledge: 100 g, 200 g, 300 g & more",
+        "RCC hammer: ¾ & 1 pound",
+        "Claw hammer",
+        "Tile (rubber) hammer"
+      ],
+      "uses": [
+        "Masonry and RCC work",
+        "Breaking and demolition",
+        "Carpentry",
+        "Tile setting"
+      ],
+      "images": [
+        "p:p08_0",
+        "p:p22_0",
+        "p:p20_0",
+        "p:p23_0"
+      ]
+    },
+    {
+      "slug": "chisels",
+      "name": "Chisels",
+      "hi": "छेनी",
+      "category": "hand-tools",
+      "featured": true,
+      "summary": "Tempered cold chisels (cheni) and pointed chisels from Sudhir, from 6\" to 12\".",
+      "description": "Hardened, tempered cold chisels (cheni) for cutting and chipping concrete, brick and stone, plus pointed chisels for chasing and breaking. Sudhir chisels hold their edge under heavy hammering.",
+      "variants": [
+        "6\"",
+        "8\"",
+        "10\"",
+        "12\"",
+        "Pointed chisel 8\""
+      ],
+      "uses": [
+        "Chipping concrete and brick",
+        "Wall chasing for wiring/plumbing",
+        "Cutting metal and stone"
+      ],
+      "images": [
+        "p:p07_0",
+        "p:p06_1",
+        "p:p06_0"
+      ]
+    },
+    {
+      "slug": "spanners",
+      "name": "Spanners & Wrenches",
+      "hi": "पाना",
+      "category": "hand-tools",
+      "featured": true,
+      "summary": "Ring spanners, double open-end (fix) spanners, adjustable wrenches and pipe wrenches.",
+      "description": "A full range of spanners (pana): ring spanners and double open-end fix spanners in sets or single pieces, adjustable wrenches in 8\", 10\" and 12\", and heavy pipe wrenches for plumbing work.",
+      "variants": [
+        "Ring spanner",
+        "Fix (open-end) spanner",
+        "Adjustable wrench 8\" / 10\" / 12\"",
+        "Pipe wrench"
+      ],
+      "uses": [
+        "Nut and bolt work",
+        "Vehicle and machine repair",
+        "Plumbing"
+      ],
+      "images": [
+        "p:p61_0",
+        "p:p62_0",
+        "p:p05_0",
+        "d:image15"
+      ]
+    },
+    {
+      "slug": "screwdrivers",
+      "name": "Screwdrivers & Bits",
+      "hi": "पेचकस",
+      "category": "hand-tools",
+      "featured": true,
+      "summary": "Screwdrivers, screwdriver bits, magnetic bit holders and nut-setter bits for drills.",
+      "description": "Hand screwdrivers for everyday jobs, plus bits for drill machines: double-ended screw bits in 2\", 4\" and 6\" lengths, magnetic bit holders and hex nut-setter bits for SDS screws.",
+      "variants": [
+        "Screw bits 2\" / 4\" / 6\"",
+        "Magnetic bit holder",
+        "Nut-setter bits (e.g. 8 × 65 mm)",
+        "Flat & Phillips"
+      ],
+      "uses": [
+        "Furniture and fitting work",
+        "Driving SDS roofing screws",
+        "Electrical work"
+      ],
+      "images": [
+        "p:p30_0",
+        "p:p29_0",
+        "p:p67_0",
+        "p:p66_0"
+      ]
+    },
+    {
+      "slug": "pliers-cutters",
+      "name": "Pliers & Cutters",
+      "hi": "प्लायर और कटर",
+      "category": "hand-tools",
+      "featured": false,
+      "summary": "Combination pliers, nose pliers, side cutters, wire cutters and pruning cutters.",
+      "description": "Pliers and cutters for electricians, fitters and gardeners: combination and nose pliers, side cutters, wire strippers and cutters, the 6\" jamuri, and rose and pruning cutters.",
+      "variants": [
+        "Nose plier",
+        "Side cutter",
+        "Wire cutter / stripper",
+        "6\" jamuri",
+        "Rose cutter"
+      ],
+      "uses": [
+        "Electrical wiring",
+        "Cutting binding wire",
+        "Gardening and pruning"
+      ],
+      "images": [
+        "p:p50_0",
+        "p:p48_0",
+        "p:p47_0",
+        "p:p52_0"
+      ]
+    },
+    {
+      "slug": "saws",
+      "name": "Hand Saws & Hacksaws",
+      "hi": "आरी",
+      "category": "hand-tools",
+      "featured": false,
+      "summary": "Wood hand saws in 12\", 14\" and 16\", hacksaw frames and blades.",
+      "description": "Hand saws for wood in 12\", 14\" and 16\" lengths, hacksaw frames (ari frame) and single- and double-sided hacksaw blades for metal and PVC.",
+      "variants": [
+        "Hand saw 12\" / 14\" / 16\"",
+        "Hacksaw frame",
+        "Single & double blades"
+      ],
+      "uses": [
+        "Cutting wood and ply",
+        "Cutting pipes and rods",
+        "General workshop use"
+      ],
+      "images": [
+        "d:image72",
+        "p:p26_0",
+        "p:p24_0"
+      ]
+    },
+    {
+      "slug": "wire-brushes",
+      "name": "Wire Brushes",
+      "hi": "वायर ब्रश",
+      "category": "hand-tools",
+      "featured": true,
+      "summary": "Wooden and plastic handle wire brushes, plus cup brushes for grinders.",
+      "description": "Steel wire brushes for removing rust, paint, scale and welding spatter. Choose wooden-handle or plastic-handle hand brushes, or 3\" cup brushes that fit an angle grinder for faster cleaning.",
+      "variants": [
+        "Wooden handle",
+        "Plastic handle",
+        "Cup brush 3\" (grinder)"
+      ],
+      "uses": [
+        "Rust and paint removal",
+        "Cleaning welds",
+        "Surface prep before painting"
+      ],
+      "images": [
+        "d:image30",
+        "d:image23",
+        "p:p74_0"
+      ]
+    },
+    {
+      "slug": "power-tools",
+      "name": "Power Tools / Machines",
+      "hi": "मशीनें",
+      "category": "machines",
+      "featured": true,
+      "summary": "Angle grinders, drill machines, marble cutters and other hand-held machines.",
+      "description": "We supply hand-held machines for site and workshop: angle grinders, drill and hammer-drill machines, marble cutters and more. Call us for the brands and models in stock today. We also keep the spares and consumables to go with them.",
+      "variants": [
+        "Angle grinders",
+        "Drill machines",
+        "Marble cutters",
+        "Spares & consumables"
+      ],
+      "uses": [
+        "Cutting and grinding",
+        "Drilling in wall and metal",
+        "Tile and marble cutting"
+      ],
+      "images": [],
+      "icon": "machine"
+    },
+    {
+      "slug": "cutting-wheels",
+      "name": "Cutting Wheels & Blades",
+      "hi": "कटिंग व्हील",
+      "category": "machines",
+      "featured": true,
+      "summary": "Cut-off wheels for metal and diamond blades for marble, tile and granite.",
+      "description": "Cut-off wheels for steel and metal, plus diamond saw blades for marble, granite and tiles. We stock brands like SARR, Yorker and Omex. Sizes run from 4\" for angle grinders up to 7\".",
+      "variants": [
+        "4\" & 5\" diamond blades",
+        "7\" cut-off wheel",
+        "Marble / tile / granite blades"
+      ],
+      "uses": [
+        "Cutting steel and rods",
+        "Marble and granite cutting",
+        "Tile cutting"
+      ],
+      "images": [
+        "d:image54",
+        "p:p78_0",
+        "p:p76_0",
+        "p:p80_0"
+      ]
+    },
+    {
+      "slug": "flap-discs",
+      "name": "Flap Discs & Grinding",
+      "hi": "फ्लैप डिस्क",
+      "category": "machines",
+      "featured": false,
+      "summary": "Flap discs, cup wheels and marble polish pads for finishing and grinding.",
+      "description": "Flap discs (60 and 80 grit) for weld finishing and rust removal, 3\" cup wheels for concrete and stone, and marble polishing pads from grade 0 to 6.",
+      "variants": [
+        "4\" flap disc 60 / 80",
+        "Cup wheel 3\"",
+        "Marble polish pads 0–6"
+      ],
+      "uses": [
+        "Weld grinding and finishing",
+        "Concrete and stone grinding",
+        "Marble polishing"
+      ],
+      "images": [
+        "d:image56",
+        "p:p75_0",
+        "p:p72_0"
+      ]
+    },
+    {
+      "slug": "carbon-brushes",
+      "name": "Carbon Brushes",
+      "hi": "कार्बन ब्रश",
+      "category": "machines",
+      "featured": false,
+      "summary": "Replacement carbon brushes for grinders and drills, e.g. CM4, 6100 and 801.",
+      "description": "Worn carbon brushes make machines spark and lose power. We keep replacement carbon brushes for popular grinder and drill models, including CM4, 6100 and 801. Bring the old brush and we will match it.",
+      "variants": [
+        "CM4",
+        "6100",
+        "801",
+        "Other models on request"
+      ],
+      "uses": [
+        "Grinder repair",
+        "Drill machine repair",
+        "Marble cutter repair"
+      ],
+      "images": [
+        "d:image73",
+        "d:image74"
+      ]
+    },
+    {
+      "slug": "welding-rods",
+      "name": "Welding Rods",
+      "hi": "वेल्डिंग रॉड",
+      "category": "welding-safety",
+      "featured": true,
+      "summary": "Mild steel welding electrodes for fabrication, gates, grills and repair work.",
+      "description": "General-purpose mild steel welding electrodes for fabricators and welders: gates, grills, sheds and repair jobs. Buy by the packet or loose. We also stock welding glass, gloves, wire brushes and grinding discs.",
+      "variants": [
+        "Common electrode sizes",
+        "Packets & loose",
+        "Welding glass available"
+      ],
+      "uses": [
+        "Gate and grill fabrication",
+        "Structural welding",
+        "Repair and maintenance"
+      ],
+      "images": [
+        "d:image85"
+      ],
+      "icon": "weld"
+    },
+    {
+      "slug": "safety-gloves",
+      "name": "Work & Safety Gloves",
+      "hi": "दस्ताने",
+      "category": "welding-safety",
+      "featured": false,
+      "summary": "Rubber industrial gloves, household gloves and finger guards.",
+      "description": "Protect your hands on site and at home with rubber industrial gloves, coloured household gloves and finger protectors.",
+      "variants": [
+        "Industrial rubber gloves",
+        "Household gloves",
+        "Finger guards"
+      ],
+      "uses": [
+        "Cement and chemical handling",
+        "Cleaning",
+        "General site safety"
+      ],
+      "images": [
+        "d:image107",
+        "d:image53"
+      ]
+    },
+    {
+      "slug": "padlocks",
+      "name": "Padlocks",
+      "hi": "ताले",
+      "category": "door-fittings",
+      "featured": true,
+      "summary": "Sania padlocks from 40 mm to 75 mm, plus China and brass locks, supplied in bulk.",
+      "description": "Padlocks for shops, gates, godowns and homes. We carry Sania locks (Zoom, Perfect and Security ranges) in 40, 50, 60, 62, 65, 68 and 75 mm, along with China locks and brass locks such as Kaijing. Dealers can buy by the box at wholesale rates.",
+      "variants": [
+        "Sania 40 / 50 / 60 mm",
+        "Sania 62 / 68 mm",
+        "Sania Perfect 65 / 75 mm",
+        "China & brass locks",
+        "Auto-lock"
+      ],
+      "uses": [
+        "Shops and shutters",
+        "Gates and godowns",
+        "Home use"
+      ],
+      "images": [
+        "d:image83",
+        "d:image102",
+        "d:image80",
+        "d:image110"
+      ]
+    },
+    {
+      "slug": "tower-bolts",
+      "name": "Tower Bolts",
+      "hi": "टावर बोल्ट",
+      "category": "door-fittings",
+      "featured": true,
+      "summary": "Door and window tower bolts in 4\" and 6\", in MS and stainless steel (SS).",
+      "description": "Tower bolts lock doors, windows and gates from the inside. We stock Arun tower bolts and Swaroop stainless-steel (SS) tower bolts in 4\" and 6\" sizes, by the piece or in dealer boxes.",
+      "variants": [
+        "4\"",
+        "6\"",
+        "SS (stainless steel)",
+        "Brands: Arun, Swaroop",
+        "Dealer boxes"
+      ],
+      "uses": [
+        "Doors and windows",
+        "Gates and shutters",
+        "Cupboards"
+      ],
+      "images": [
+        "d:image93",
+        "d:image108",
+        "d:image109"
+      ]
+    },
+    {
+      "slug": "door-magnets",
+      "name": "Door Magnets",
+      "hi": "डोर मैग्नेट",
+      "category": "door-fittings",
+      "featured": true,
+      "summary": "Magnet catchers that hold cupboard and door shutters closed.",
+      "description": "Magnet catchers (door magnets) hold cupboard doors, wardrobe shutters and light doors shut without a latch. Carpenters and furniture makers buy them by the box.",
+      "variants": [
+        "Magnet catcher",
+        "Cupboard & wardrobe size",
+        "Boxes for bulk"
+      ],
+      "uses": [
+        "Cupboards and wardrobes",
+        "Kitchen cabinets",
+        "Light doors"
+      ],
+      "images": [
+        "d:image103"
+      ]
+    },
+    {
+      "slug": "curtain-brackets",
+      "name": "Curtain Brackets & Fittings",
+      "hi": "पर्दा ब्रैकेट",
+      "category": "door-fittings",
+      "featured": true,
+      "summary": "SS and designer curtain brackets (parda bracket), finials, curtain rings and hooks.",
+      "description": "Everything to hang curtains: stainless-steel (SS) curtain brackets in several designs (4118, 4120, 4122 series), coloured designer finials (4202 and 4210 series), plus plastic curtain rings and hooks from Nemani in brown and cream.",
+      "variants": [
+        "SS parda bracket 4118 / 4120 / 4122",
+        "Designer finials 4202 / 4210",
+        "Curtain rings & hooks",
+        "Brown & cream colours"
+      ],
+      "uses": [
+        "Homes and offices",
+        "Hotels and showrooms",
+        "Interior contractors"
+      ],
+      "images": [
+        "d:image120",
+        "d:image118",
+        "d:image119",
+        "d:image99",
+        "d:image100"
+      ]
+    },
+    {
+      "slug": "farming-tools",
+      "name": "Farming Tools",
+      "hi": "फावड़ा, गेती, कुदाल",
+      "category": "farming",
+      "featured": true,
+      "summary": "Phaavada (spades), getti and kudaal for fields, gardens and construction sites.",
+      "description": "Strong iron field tools for farmers, gardeners and construction labour: red and blue painted getti / kudaal, red and blue phaavada, and black phaavada heads. We supply them in bulk to dealers and contractors.",
+      "variants": [
+        "Lal-neela getti / kudaal",
+        "Lal-neela phaavada",
+        "Kala (black) phaavada",
+        "Heads & handles"
+      ],
+      "uses": [
+        "Digging and field work",
+        "Earthwork on site",
+        "Gardening"
+      ],
+      "images": [
+        "d:image4",
+        "d:image5",
+        "d:image6"
+      ]
+    },
+    {
+      "slug": "chains",
+      "name": "Chains",
+      "hi": "चेन",
+      "category": "general-hardware",
+      "featured": false,
+      "summary": "Welded cow chains, dog chains, ship chain and decoration chains.",
+      "description": "Chains for farm, home and decoration: Pioneer welded cow chains from 1 kg to 2.4 kg, dog chains in 6 to 16 no., 10 mm ship chain and decorative chains.",
+      "variants": [
+        "Cow chain 1 / 1.5 / 2 / 2.4 kg",
+        "Dog chain 6–16 no.",
+        "10 mm ship chain",
+        "Long chain (Varnit)",
+        "Decoration chain"
+      ],
+      "uses": [
+        "Cattle and pets",
+        "Securing gates",
+        "Decoration"
+      ],
+      "images": [
+        "p:p34_0",
+        "p:p36_0",
+        "d:image38",
+        "d:image37"
+      ]
+    },
+    {
+      "slug": "masonry-tools",
+      "name": "Masonry Tools",
+      "hi": "करनी, गुरमाला",
+      "category": "general-hardware",
+      "featured": false,
+      "summary": "Trowels (karni), kotla karni, plaster masters, levels and tasla.",
+      "description": "Mason's essentials: karni (trowels) in no. 1 to 4, kotla karni, wooden plastering masters, spirit levels, PVC and GP tasla (pans) and more.",
+      "variants": [
+        "Karni 1 / 2 / 3 / 4 no.",
+        "Kotla karni 0 / 1 no.",
+        "Wooden master",
+        "Level meter",
+        "Tasla"
+      ],
+      "uses": [
+        "Plastering",
+        "Brick laying",
+        "Levelling and finishing"
+      ],
+      "images": [
+        "p:p17_0",
+        "p:p18_0",
+        "d:image46",
+        "d:image2"
+      ]
+    },
+    {
+      "slug": "level-pipe",
+      "name": "Level Pipe",
+      "hi": "लेवल पाइप",
+      "category": "general-hardware",
+      "featured": false,
+      "summary": "Clear water-level pipe that masons use to transfer levels across a site. Sold in 1 kg and 5 kg rolls.",
+      "description": "Transparent level pipe is filled with water and used by masons and tile fixers to mark the same level on walls, floors and columns across a room or site. We supply it in 1 kg and 5 kg rolls, in bulk for contractors and dealers.",
+      "variants": [
+        "1 kg roll",
+        "5 kg roll",
+        "Bulk quantities"
+      ],
+      "uses": [
+        "Marking floor and wall levels",
+        "Tile and flooring work",
+        "Plastering and masonry"
+      ],
+      "images": [
+        "d:image26"
+      ]
+    },
+    {
+      "slug": "threads",
+      "name": "Threads",
+      "hi": "धागा",
+      "category": "general-hardware",
+      "featured": true,
+      "summary": "Green and white cotton threads, polyester white thread and thick (mota) white thread.",
+      "description": "Strong threads for masonry line work, tying, stitching bags and general use: green thread, white cotton thread, polyester white thread and thick (mota) white thread, in rolls and bundle packs.",
+      "variants": [
+        "Green thread",
+        "White thread",
+        "Polyester white thread",
+        "Mota (thick) white thread"
+      ],
+      "uses": [
+        "Masonry and level lines",
+        "Tying and packing",
+        "Bag stitching"
+      ],
+      "images": [
+        "d:image7",
+        "d:image8",
+        "d:image9",
+        "d:image10"
+      ]
+    }
+  ],
+  "alsoAvailable": [
+    "Cover blocks",
+    "Grease (100 g – 1 kg)",
+    "Fevikwik & Vega Quick",
+    "Bond Tite",
+    "Teflon tape",
+    "Packing tape",
+    "Hinges 4\" / 6\"",
+    "SS latch & aldrop",
+    "Wall hangers",
+    "S-hooks & Bombay hooks",
+    "Fan hooks",
+    "Telephone clips",
+    "SWR pipe clips",
+    "PVC joints",
+    "G-clamps",
+    "Truck belts (10 ton)",
+    "Chain saw chains 18\"",
+    "Paper & tile cutters",
+    "Files (tikora)",
+    "Wood hole saws",
+    "Drill bits: wood & concrete",
+    "Bag needles",
+    "Fibre net",
+    "Double-sided tape",
+    "Gumboots",
+    "Kulhadi (axe)",
+    "Hand hoes"
+  ],
+  "visitingCard": "p:p01_0"
+}
