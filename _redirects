@@ -1,0 +1,5 @@
+# Cloudflare Pages deploys the whole repo, so hide the non-site files.
+/tools/*      /404.html  404
+/data/*       /404.html  404
+/README.md    /404.html  404
+/.gitignore   /404.html  404

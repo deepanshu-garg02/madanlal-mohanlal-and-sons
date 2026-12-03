@@ -40,14 +40,6 @@ python3 -m http.server 8000
 ```
 Then open http://localhost:8000.
 
-## Deploy (Cloudflare Pages, direct upload)
+## Deploy
 
-Copy only the site files to a staging folder outside the repo, then deploy:
-
-```
-rm -rf /tmp/mmk-deploy && mkdir /tmp/mmk-deploy
-cp -R index.html 404.html products assets _headers sitemap.xml robots.txt /tmp/mmk-deploy/
-cd /tmp && npx wrangler pages deploy mmk-deploy --project-name madanlal-mohanlal-and-sons --branch main --commit-dirty=true
-```
-
-Don't pass `--force` and don't run `wrangler deploy`: the project already exists on Pages. If wrangler writes `wrangler.jsonc` or `.assetsignore` anywhere, delete them.
+The Cloudflare Pages project `madanlal-mohanlal-and-sons` is connected to this GitHub repo. Every push to `main` deploys automatically, with no build command and the repo root as the output folder. `_redirects` hides `tools/`, `data/` and this README from the live site, and `_headers` sets the cache rules.
