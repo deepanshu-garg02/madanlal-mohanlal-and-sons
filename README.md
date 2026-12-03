@@ -1,6 +1,6 @@
 # Madanlal Mohanlal & Sons — website
 
-Website for **Madanlal Mohanlal & Sons** (मदनलाल मोहनलाल एण्ड सन्स), a wholesale iron & hardware merchant (est. 1973) in Bartan Bazar, Rampura, Kota.
+Website for **Madanlal Mohanlal & Sons** (मदनलाल मोहनलाल एण्ड सन्स), a wholesale iron & hardware merchant (est. 1972) in Bartan Bazar, Rampura, Kota.
 
 Live: https://madanlal-mohanlal-and-sons.pages.dev (Cloudflare Pages project `madanlal-mohanlal-and-sons`).
 

@@ -13,7 +13,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
-ASSET_V = "5"  # bump when CSS/JS change so browsers fetch fresh copies
+ASSET_V = "9"  # bump when CSS/JS change so browsers fetch fresh copies
 SITE_URL = "https://madanlal-mohanlal-and-sons.pages.dev"  # enables sitemap + canonical
 
 SHOP = {
@@ -21,7 +21,8 @@ SHOP = {
     "name_hi": "मदनलाल मोहनलाल एण्ड सन्स",
     "tagline": "Wholesale Iron & Hardware Merchant",
     "tagline_hi": "आयरन एवं हार्डवेयर मर्चेन्ट",
-    "since": 1973,
+    "since": 1972,
+    "products_in_stock": 150,  # shown in the stats strip (the website lists only the main lines)
     "street": "Bartan Bazar, Rampura",
     "city": "Kota",
     "state": "Rajasthan",
@@ -35,6 +36,8 @@ SHOP = {
     "whatsapp_display": "75970 78100",
     # Opening hours (IST). Sunday closed.
     "hours_text": "Mon – Sat: 11:00 AM – 8:20 PM · Sunday closed",
+    "hours_text_hi": "सोम – शनि: सुबह 11:00 – रात 8:20 · रविवार बंद",
+    "days_hi": ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"],
     "hours": [("Monday", "11:00 AM – 8:20 PM"), ("Tuesday", "11:00 AM – 8:20 PM"), ("Wednesday", "11:00 AM – 8:20 PM"),
               ("Thursday", "11:00 AM – 8:20 PM"), ("Friday", "11:00 AM – 8:20 PM"), ("Saturday", "11:00 AM – 8:20 PM"),
               ("Sunday", "Closed")],
@@ -103,6 +106,15 @@ def img_base(p, i, depth, small=False):
 
 def wa_link(text):
     return f"https://wa.me/{SHOP['whatsapp']}?text={quote(text)}"
+
+
+def bi(en, hi):
+    """Two-line English + Hindi label, used inside buttons and small headings."""
+    return f'<span class="bi"><span>{en}</span><small lang="hi">{hi}</small></span>'
+
+
+def hi_line(text, cls="h-hi"):
+    return f'<p class="{cls}" lang="hi">{text}</p>'
 
 
 def product_card(p, depth):
@@ -188,6 +200,7 @@ def layout(*, title, desc, body, depth, active, path, jsonld=None, og_image=None
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#c2410c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
@@ -195,7 +208,7 @@ def layout(*, title, desc, body, depth, active, path, jsonld=None, og_image=None
 {og_img}
 {canonical}
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
-<script>(function(){{try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}}})();</script>
+<script>(function(){{var d=document.documentElement;try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}}catch(e){{}}d.classList.add("js");setTimeout(function(){{if(!window.__mmkReady)d.classList.remove("js")}},3000)}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Hind:wght@400;500;600&display=swap">
@@ -264,7 +277,7 @@ def page_home():
 <section class="stats" aria-label="Key facts">
   <div class="wrap stats-in">
     <div><strong>{SHOP['since']}</strong><span>Established, {years}+ years in trade</span></div>
-    <div><strong>{len(PRODUCTS)}+</strong><span>Product lines in stock</span></div>
+    <div><strong>{SHOP["products_in_stock"]}+</strong><span>Products in stock</span></div>
     <div><strong>All sizes</strong><span>Screws, nails &amp; fasteners</span></div>
     <div><strong>Bulk</strong><span>Wholesale rates on large orders</span></div>
   </div>
@@ -340,6 +353,7 @@ def page_home():
     <div>
       <p class="kicker">Visiting card</p>
       <h2>Our visiting card</h2>
+      
       <p class="lead">Save it to your phone or share it with your team so the right people know where to buy in bulk.</p>
       <a class="btn btn-ghost" href="assets/img/visiting-card.webp" download="madanlal-mohanlal-and-sons-visiting-card.webp">{icon("download")}Download visiting card</a>
     </div>
@@ -351,6 +365,7 @@ def page_home():
     <div class="visit-info">
       <p class="kicker">Visit us</p>
       <h2>Find the shop</h2>
+      
       <address><strong>{e(SHOP['name'])}</strong><br>{e(SHOP['address'])}<br><span lang="hi">{e(SHOP['address_hi'])}</span></address>
       <div class="hours-box">
         <p class="hours-head">{icon("clock")}<strong>Opening hours</strong><span class="open-badge" data-open-status hidden></span></p>
@@ -371,7 +386,7 @@ def page_home():
     jsonld = {
         "@context": "https://schema.org", "@type": "HardwareStore", "name": SHOP["name"],
         "alternateName": SHOP["name_hi"], "foundingDate": str(SHOP["since"]),
-        "description": "Wholesale iron and hardware merchant in Rampura, Kota, since 1973.",
+        "description": f"Wholesale iron and hardware merchant in Rampura, Kota, since {SHOP['since']}.",
         "address": {"@type": "PostalAddress", "streetAddress": SHOP["street"], "addressLocality": SHOP["city"],
                     "addressRegion": SHOP["state"], "postalCode": SHOP["pincode"], "addressCountry": "IN"},
         "geo": {"@type": "GeoCoordinates", "latitude": SHOP["lat"], "longitude": SHOP["lng"]},
@@ -384,8 +399,8 @@ def page_home():
     if SITE_URL:
         jsonld["url"] = SITE_URL + "/"
         jsonld["image"] = f"{SITE_URL}/assets/img/visiting-card.webp"
-    return layout(title=f"{SHOP['name']} | Wholesale Iron & Hardware Merchant since 1973, Rampura, Kota",
-                  desc="Wholesale iron & hardware merchant since 1973 in Bartan Bazar, Rampura, Kota: GI & black binding wire, nails, screws in all sizes, hammers, chisels, spanners, wire brushes, welding rods and machines. Bulk orders welcome.",
+    return layout(title=f"{SHOP['name']} | Wholesale Iron & Hardware Merchant since {SHOP['since']}, Rampura, Kota",
+                  desc=f"Wholesale iron & hardware merchant since {SHOP['since']} in Bartan Bazar, Rampura, Kota: GI & black binding wire, nails, screws in all sizes, hammers, chisels, spanners, wire brushes, welding rods and machines. Bulk orders welcome.",
                   body=body, depth=0, active="home", path="", jsonld=jsonld, og_image="assets/img/visiting-card.webp")
 
 
@@ -397,9 +412,10 @@ def page_catalogue():
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span aria-current="page">Products</span></nav>
     <h1>Products</h1>
+    
     <p class="lead">Our main wholesale lines. Screws, nails and fasteners are stocked in all sizes. Rates change daily, so WhatsApp your quantities for today's bulk price. If you need something not listed here, just ask.</p>
     <div class="toolbar">
-      <label class="search">{icon("search")}<span class="sr">Search products</span><input type="search" id="q" placeholder="Search: wire, screw, hammer, पाना…" autocomplete="off"></label>
+      <label class="search">{icon("search")}<span class="sr">Search products</span><input type="search" id="q" placeholder="Search in English or Hindi: wire, कील, पाना…" autocomplete="off"></label>
       <div class="filters" role="group" aria-label="Filter by category">{filters}</div>
     </div>
   </div>
@@ -453,7 +469,7 @@ def page_product(p):
       <h2 class="mini">Sizes &amp; types</h2>
       <ul class="variants">{variants}</ul>
       {contact_buttons(enquiry, "p-cta", depth, "visit")}
-      <p class="note">{icon("tag")}Wholesale rates on bulk orders. Rates move daily with the market, so send your quantity on WhatsApp for today's price.</p>
+      <p class="note">{icon("tag")}<span>Wholesale rates on bulk orders. Rates move daily with the market, so send your quantity on WhatsApp for today's price.</span></p>
     </div>
   </div>
 </section>

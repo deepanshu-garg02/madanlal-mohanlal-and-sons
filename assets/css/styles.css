@@ -16,7 +16,8 @@
   --radius: 14px;
   --font-head: "Archivo", system-ui, sans-serif;
   --font-body: "Hind", system-ui, sans-serif;
-  color-scheme: light;
+  /* "only" stops Android Chrome / Samsung Internet from force-darkening the light theme */
+  color-scheme: only light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -352,3 +353,173 @@ address { font-style: normal; font-size: 1.08rem; margin-bottom: 18px; }
 
 /* ---- v4: Shri invocation at top centre, as on the visiting card ---- */
 .shri { text-align: center; font: 600 1.05rem/1 var(--font-body); color: var(--accent); padding: 7px 0 3px; letter-spacing: .02em; background: var(--bg); }
+
+/* =====================================================================
+   v6: animations
+   Everything here is progressive: content is only hidden when the
+   <html> element has .js (added in <head>, removed again after 3 s if
+   main.js never runs). Reduced-motion users get no motion at all.
+   ===================================================================== */
+:root { --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* hazard stripe slowly scrolls, like a moving belt */
+.stripe { animation: stripe-move 6s linear infinite; }
+@keyframes stripe-move { to { background-position: 39.6px 0; } }
+
+/* श्री: fades in with a soft glow */
+.shri { animation: shri-in 1.2s var(--ease-out) both; }
+@keyframes shri-in { from { opacity: 0; letter-spacing: .3em; } to { opacity: 1; letter-spacing: .02em; } }
+
+/* header gains depth once you scroll */
+.site-header { transition: box-shadow .3s, background-color .3s; }
+.site-header.scrolled { box-shadow: 0 6px 24px -14px rgb(30 20 10 / .35); }
+
+/* hero entrance: copy rises in sequence, photo tiles pop in */
+.hero-copy > * { animation: rise .8s var(--ease-out) both; }
+.hero-copy > :nth-child(1) { animation-delay: .05s; }
+.hero-copy > :nth-child(2) { animation-delay: .15s; }
+.hero-copy > :nth-child(3) { animation-delay: .25s; }
+.hero-copy > :nth-child(4) { animation-delay: .35s; }
+.hero-copy > :nth-child(5) { animation-delay: .45s; }
+.hero-copy > :nth-child(6) { animation-delay: .55s; }
+@keyframes rise { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: none; } }
+.mosaic a { animation: tile-in .9s var(--ease-out) both; }
+.mosaic .m-0 { animation-delay: .25s; }
+.mosaic .m-1 { animation-delay: .4s; }
+.mosaic .m-2 { animation-delay: .55s; }
+.mosaic .m-3 { animation-delay: .7s; }
+@keyframes tile-in { from { opacity: 0; scale: .92; translate: 0 18px; } to { opacity: 1; scale: 1; translate: none; } }
+.mosaic span { transition: translate .35s var(--ease-out), background-color .35s; }
+.mosaic a:hover span { translate: 0 -4px; background: var(--accent); }
+
+/* scroll reveal (data-reveal is added by main.js) */
+.js [data-reveal] {
+  opacity: 0; translate: 0 26px;
+  transition-property: opacity, translate, transform, box-shadow, border-color, background-color;
+  transition-duration: .75s, .75s, .25s, .25s, .25s, .25s;
+  transition-timing-function: var(--ease-out);
+  transition-delay: var(--d, 0ms), var(--d, 0ms), 0s, 0s, 0s, 0s;
+}
+.js [data-reveal="left"] { translate: -34px 0; }
+.js [data-reveal="right"] { translate: 34px 0; }
+.js [data-reveal="zoom"] { translate: none; scale: .94; transition-property: opacity, scale, transform, box-shadow, border-color; }
+.js [data-reveal].is-in { opacity: 1; translate: none; scale: none; }
+
+/* images fade in once loaded, with a shimmer placeholder while waiting */
+.js .card-media img, .js .mosaic img, .js .frame img, .js .thumb img { opacity: 0; transition: opacity .6s ease, transform .4s, scale .3s; }
+.js img.loaded { opacity: 1; }
+.card-media.loading, .frame.loading, .mosaic a.loading {
+  background: linear-gradient(100deg, var(--surface-2) 30%, color-mix(in srgb, var(--surface) 70%, var(--surface-2)) 50%, var(--surface-2) 70%) 0 0 / 300% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* cards: arrow slides on hover, image zooms (existing), filter changes pop */
+.more .ic, .cat > .ic, .btn .ic { transition: translate .3s var(--ease-spring); }
+.card:hover .more .ic, .cat:hover > .ic, .btn-ghost:hover .ic { translate: 4px 0; }
+.card.pop { animation: pop .45s var(--ease-spring) both; animation-delay: var(--pd, 0ms); }
+@keyframes pop { from { opacity: 0; scale: .94; } to { opacity: 1; scale: 1; } }
+.filter { transition: background-color .25s, color .25s, border-color .25s, scale .2s var(--ease-spring); }
+.filter:active { scale: .94; }
+
+/* primary buttons: light sweep on hover */
+.btn-wa, .btn-accent { position: relative; overflow: hidden; isolation: isolate; }
+.btn-wa::after, .btn-accent::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .32) 50%, transparent 70%);
+  translate: -130% 0; transition: translate .7s var(--ease-out);
+}
+.btn-wa:hover::after, .btn-accent:hover::after { translate: 130% 0; }
+.btn:active { transform: translateY(0) scale(.97); }
+
+/* theme toggle icon spins on switch */
+.theme-toggle .ic { transition: rotate .5s var(--ease-spring); }
+.theme-toggle.spin .ic { rotate: 360deg; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* floating WhatsApp: pops in, then a gentle ring every few seconds */
+.wa-float { animation: wa-in .6s var(--ease-spring) 1.2s both; transition: transform .25s var(--ease-spring); }
+.wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: wa-ring 3.2s ease-out 2s infinite; }
+@keyframes wa-in { from { opacity: 0; scale: .3; } to { opacity: 1; scale: 1; } }
+@keyframes wa-ring { 0% { opacity: .8; scale: 1; } 60%, 100% { opacity: 0; scale: 1.7; } }
+
+/* open badge gets a live dot */
+.open-badge.is-open::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; animation: dot-pulse 1.8s ease-in-out infinite; }
+@keyframes dot-pulse { 50% { opacity: .25; } }
+
+/* product gallery crossfade */
+.frame img { transition: opacity .25s ease, scale .35s var(--ease-out); }
+.frame img.swap { opacity: 0 !important; scale: .97; }
+.thumb { transition: border-color .2s, translate .25s var(--ease-spring); }
+.thumb:hover { translate: 0 -3px; }
+
+/* visiting card: tilts toward the pointer (JS sets --rx/--ry) */
+.vcard-figure img { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(var(--rz, -1.5deg)); transition: transform .5s var(--ease-out); will-change: transform; }
+.vcard-figure.tilting img { transition: transform .08s linear; }
+.vcard-figure:hover img { --rz: 0deg; }
+
+/* stats numbers bump when they finish counting */
+.stats strong.counted { animation: bump .5s var(--ease-spring); }
+@keyframes bump { 40% { scale: 1.12; } }
+
+/* steps: numbered circles pop when revealed */
+.steps li.is-in .n { animation: pop .5s var(--ease-spring) calc(var(--d, 0ms) + .2s) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .js [data-reveal] { opacity: 1 !important; translate: none !important; scale: none !important; }
+  .js img { opacity: 1 !important; }
+  .vcard-figure img { transform: rotate(-1.5deg); }
+}
+
+/* =====================================================================
+   v7: bilingual (English + Hindi) labels
+   ===================================================================== */
+/* Hindi product names: prominent, in the brand colour */
+.card-body h3 .hi { color: var(--accent); font-weight: 600; font-size: 1rem; margin-top: 3px; }
+.p-hi { color: var(--accent); font-size: 1.45rem; }
+.more-hi { font-weight: 500; opacity: .85; }
+
+/* section headings get a Hindi line underneath */
+.h-hi { margin: 6px 0 0; color: var(--accent); font: 600 1.08rem/1.35 var(--font-body); }
+.h-hi.big { font-size: 1.35rem; margin: -4px 0 12px; }
+.section-head .h-hi { margin-top: 6px; }
+.about .h-hi, .vcard .h-hi, .visit-info .h-hi { margin: -6px 0 14px; }
+
+/* two-line button labels: English on top, Hindi below */
+.bi { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.15; text-align: left; }
+.bi small { font: 500 .8em/1.2 var(--font-body); opacity: .88; margin-top: 2px; }
+.cta-row .btn, .howto .btn, .vcard .btn, .visit-info .btn { padding-block: 10px; }
+
+/* hero */
+.lead-hi { font-size: 1.1rem; font-weight: 500; color: var(--text); margin: -4px 0 6px; }
+.hero-hours small { color: var(--muted); font-size: .92em; }
+
+/* stats: Hindi caption */
+.stats-in small { color: var(--accent); font-weight: 600; font-size: .9rem; }
+
+/* buyer cards / points: Hindi titles on their own line */
+.buyer strong .hi { display: block; color: var(--accent); font: 600 .95rem/1.3 var(--font-body); margin-top: 2px; }
+.points strong .hi, .panel h2 .hi, .howto h3 .hi, .hours-head .hi { color: var(--accent); font-weight: 600; font-family: var(--font-body); }
+.steps em { display: block; font-style: normal; color: var(--accent); font-size: .95rem; margin-top: 4px; }
+
+/* hours table: Hindi day names */
+.hours small { color: var(--muted); font-size: .85em; margin-left: 6px; }
+.hours tr.today small { color: var(--accent); }
+
+/* catalogue filters */
+.filter span { opacity: .8; }
+.filter.is-on span { opacity: .9; }
+
+/* footer */
+.f-h span { color: #fb923c; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.site-footer a span[lang="hi"], .f-bottom span[lang="hi"] { color: #a39b8e; }
+.lc-label span { letter-spacing: 0; text-transform: none; font-family: var(--font-body); font-weight: 600; }
+
+@media (max-width: 600px) {
+  .bi { align-items: center; text-align: center; }
+  .more-hi { display: none; }
+  .p-hi { font-size: 1.25rem; }
+}
+.cat .hi { color: var(--accent); font-weight: 600; }
+.note-hi { color: var(--accent); font-weight: 500; }
