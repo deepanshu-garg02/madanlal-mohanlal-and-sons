@@ -1,5 +1,6 @@
-# Cloudflare Pages deploys the whole repo, so hide the non-site files.
-/tools/*      /404.html  404
-/data/*       /404.html  404
-/README.md    /404.html  404
-/.gitignore   /404.html  404
+# Cloudflare Pages deploys the whole repo, so send the non-site files to the home page.
+# (Pages _redirects only supports 200/301/302/303/307/308, so a 404 rule is ignored.)
+/tools/*      /  301
+/data/*       /  301
+/README.md    /  301
+/.gitignore   /  301

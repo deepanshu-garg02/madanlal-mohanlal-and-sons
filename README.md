@@ -42,4 +42,4 @@ Then open http://localhost:8000.
 
 ## Deploy
 
-The Cloudflare Pages project `madanlal-mohanlal-and-sons` is connected to this GitHub repo. Every push to `main` deploys automatically, with no build command and the repo root as the output folder. `_redirects` hides `tools/`, `data/` and this README from the live site, and `_headers` sets the cache rules.
+The Cloudflare Pages project `madanlal-mohanlal-and-sons` is connected to this GitHub repo. Every push to `main` deploys automatically, with no build command and the repo root as the output folder. `_redirects` sends `tools/`, `data/` and this README to the home page on the live site, and `_headers` sets the cache rules.
