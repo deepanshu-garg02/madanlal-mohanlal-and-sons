@@ -111,6 +111,9 @@
       popAll = true;
       apply();
     }
+    var initialQ = "";
+    try { initialQ = new URLSearchParams(location.search).get("q") || ""; } catch (e) {}
+    if (initialQ) q.value = initialQ;
     buttons.forEach(function (b) { b.addEventListener("click", function () { setFilter(b.dataset.filter, true); }); });
     q.addEventListener("input", apply);
     window.addEventListener("hashchange", function () { setFilter(location.hash.slice(1), false); });
@@ -169,7 +172,7 @@
   // Scroll reveal: tag elements, stagger siblings, reveal when they enter the viewport.
   var REVEAL = [
     [".section-head, .page-head h1, .page-head .lead, .toolbar", "up"],
-    [".grid > .card, .cats > .cat, .buyers > .buyer, .steps > li, .stats-in > div", "up"],
+    [".grid > .card, .cats > .cat, .buyers > .buyer, .steps > li, .stats-in > div, .faq-grid > .faq-item", "up"],
     [".howto, .panel, .pager, .detail-grid > *", "up"],
     [".about > div:first-child, .visit-info, .vcard > div", "left"],
     [".points > li, .map", "right"],

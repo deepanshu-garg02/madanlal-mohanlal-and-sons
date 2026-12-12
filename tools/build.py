@@ -13,7 +13,8 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
-ASSET_V = "9"  # bump when CSS/JS change so browsers fetch fresh copies
+FAQS_RAW = json.loads((ROOT / "data" / "faqs.json").read_text(encoding="utf-8"))
+ASSET_V = "10"  # bump when CSS/JS change so browsers fetch fresh copies
 SITE_URL = "https://madanlal-mohanlal-and-sons.pages.dev"  # enables sitemap + canonical
 
 SHOP = {
@@ -23,19 +24,20 @@ SHOP = {
     "tagline_hi": "आयरन एवं हार्डवेयर मर्चेन्ट",
     "since": 1972,
     "products_in_stock": 150,  # shown in the stats strip (the website lists only the main lines)
-    "street": "Bartan Bazar, Rampura",
+    "street": "Bartan Bazar / Bahadur Bazar, Rampura",
     "city": "Kota",
     "state": "Rajasthan",
     "pincode": "324006",
-    "address": "Bartan Bazar, Rampura, Kota, Rajasthan 324006",
-    "address_hi": "बर्तन बाजार, रामपुरा, कोटा, राजस्थान 324006",
+    "address": "Bartan Bazar / Bahadur Bazar, Rampura, Kota, Rajasthan 324006",
+    "address_hi": "बर्तन बाजार / बहादुर बाजार, रामपुरा, कोटा, राजस्थान 324006",
     "plus_code": "5RMQ+HW Kota",
     # Phone numbers are intentionally not shown; the only public contact is WhatsApp.
     "people": ["Arun Garg", "Pranshu Agrawal"],
     "whatsapp": "917597078100",
-    "whatsapp_display": "75970 78100",
+    "whatsapp_e164": "+91-75970-78100",
     # Opening hours (IST). Sunday closed.
     "hours_text": "Mon – Sat: 11:00 AM – 8:20 PM · Sunday closed",
+    "hours_summary": "Monday to Saturday, 11:00 AM to 8:20 PM",
     "hours_text_hi": "सोम – शनि: सुबह 11:00 – रात 8:20 · रविवार बंद",
     "days_hi": ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"],
     "hours": [("Monday", "11:00 AM – 8:20 PM"), ("Tuesday", "11:00 AM – 8:20 PM"), ("Wednesday", "11:00 AM – 8:20 PM"),
@@ -43,6 +45,9 @@ SHOP = {
               ("Sunday", "Closed")],
     "lat": 25.1839445,
     "lng": 75.8397811,
+    "area_served": ["Kota", "Bundi", "Baran", "Jhalawar"],
+    "payment_accepted": "Cash, UPI, Bank Transfer (NEFT/IMPS/RTGS), Credit Card, Debit Card",
+    "brands": ["Sudhir", "SARR", "Matrix", "Yorker", "Sania", "Omex", "Arun", "Swaroop", "Pioneer", "Nemani"],
     "maps_place": "https://www.google.com/maps/place/Madan+Lal+Mohan+Lal+And+Sons/@25.1839445,75.8372008,17z/data=!3m1!4b1!4m6!3m5!1s0x396f9b3c92d9c133:0x8a2879d8fdb745a5!8m2!3d25.1839445!4d75.8397811!16s%2Fg%2F11c75_hw_m",
 }
 DIRECTIONS = f"https://www.google.com/maps/dir/?api=1&destination={SHOP['lat']},{SHOP['lng']}"
@@ -139,7 +144,7 @@ def header(depth, active):
     up = "../" * depth
     links = [("home", "Home", f"{up}" or "./"), ("products", "Products", f"{up}products/"),
              ("wholesale", "Bulk orders", f"{up}#wholesale"), ("about", "About", f"{up}#about"),
-             ("visit", "Visit us", f"{up}#visit")]
+             ("visit", "Visit us", f"{up}#visit"), ("faq", "FAQ", f"{up}#faq")]
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, t, h in links)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="stripe" aria-hidden="true"></div>
@@ -172,7 +177,7 @@ def footer(depth):
       <p class="muted">{e(SHOP['tagline'])} since {SHOP['since']}.<br>{e(SHOP['address'])}.<br>{e(SHOP['hours_text'])}</p>
     </div>
     <div><h2 class="f-h">Products</h2><ul>{cats}</ul></div>
-    <div><h2 class="f-h">Contact</h2><ul>{people}<li><a href="{wa_link('Namaste, I want a wholesale quote for some hardware items.')}" target="_blank" rel="noopener">{icon("wa")}WhatsApp {e(SHOP['whatsapp_display'])}</a></li><li><a href="{SHOP['maps_place']}" target="_blank" rel="noopener">{icon("pin")}Open in Google Maps</a></li></ul></div>
+    <div><h2 class="f-h">Contact</h2><ul>{people}<li><a href="{wa_link('Namaste, I want a wholesale quote for some hardware items.')}" target="_blank" rel="noopener">{icon("wa")}Chat on WhatsApp</a></li><li><a href="{SHOP['maps_place']}" target="_blank" rel="noopener">{icon("pin")}Open in Google Maps</a></li></ul></div>
   </div>
   <div class="wrap f-clock-row">
     <div class="live-clock" aria-live="off">
@@ -188,11 +193,33 @@ def footer(depth):
 <a class="wa-float" href="{wa_link('Namaste, I want a wholesale quote for some hardware items.')}" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">{icon("wa")}</a>'''
 
 
-def layout(*, title, desc, body, depth, active, path, jsonld=None, og_image=None):
+def layout(*, title, desc, body, depth, active, path, jsonld=None, og_image=None, canonical=True, noindex=False):
     up = "../" * depth
-    canonical = f'<link rel="canonical" href="{SITE_URL}/{path}">' if SITE_URL else ""
-    og_img = f'<meta property="og:image" content="{SITE_URL}/{og_image}">' if SITE_URL and og_image else ""
-    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    base = f"{SITE_URL}/" if SITE_URL else ""
+    page_url = f"{base}{path}" if base and canonical else ""
+    robots = '<meta name="robots" content="noindex">' if noindex else ""
+    canonical_tag = f'<link rel="canonical" href="{page_url}">' if page_url else ""
+    if noindex:
+        social_tags = ""
+    else:
+        og_url = f'<meta property="og:url" content="{page_url}">' if page_url else ""
+        og_img = f'<meta property="og:image" content="{base}{og_image}">' if base and og_image else ""
+        tw_card = "summary_large_image" if base and og_image else "summary"
+        tw_img = f'<meta name="twitter:image" content="{base}{og_image}">' if base and og_image else ""
+        social_tags = "\n".join(x for x in [
+            '<meta property="og:type" content="website">',
+            f'<meta property="og:site_name" content="{e(SHOP["name"])}">',
+            '<meta property="og:locale" content="en_IN">',
+            og_url,
+            f'<meta property="og:title" content="{e(title)}">',
+            f'<meta property="og:description" content="{e(desc)}">',
+            og_img,
+            f'<meta name="twitter:card" content="{tw_card}">',
+            f'<meta name="twitter:title" content="{e(title)}">',
+            f'<meta name="twitter:description" content="{e(desc)}">',
+            tw_img,
+        ] if x)
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")}</script>' if jsonld else ""
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -200,13 +227,11 @@ def layout(*, title, desc, body, depth, active, path, jsonld=None, og_image=None
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+{robots}
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#c2410c">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}">
-{og_img}
-{canonical}
+{social_tags}
+{canonical_tag}
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <script>(function(){{var d=document.documentElement;try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}}catch(e){{}}d.classList.add("js");setTimeout(function(){{if(!window.__mmkReady)d.classList.remove("js")}},3000)}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -227,6 +252,159 @@ def layout(*, title, desc, body, depth, active, path, jsonld=None, og_image=None
 '''
 
 
+def resolve_faqs():
+    faqs = []
+    for item in FAQS_RAW:
+        q = item["question"].format(**SHOP).strip()
+        a = item["answer"].format(**SHOP).strip()
+        faqs.append({"id": item["id"], "question": q, "answer": a})
+    return faqs
+
+
+def schema_ids():
+    base = f"{SITE_URL}/" if SITE_URL else ""
+    return {"base": base, "website": f"{base}#website", "store": f"{base}#store", "faqpage": f"{base}#faqpage"}
+
+
+def schema_breadcrumbs(crumbs):
+    base = schema_ids()["base"]
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, **({"item": f"{base}{u}"} if base else {})}
+            for i, (n, u) in enumerate(crumbs)
+        ],
+    }
+
+
+def schema_website():
+    ids = schema_ids()
+    node = {
+        "@type": "WebSite",
+        "@id": ids["website"],
+        "name": SHOP["name"],
+        "alternateName": SHOP["name_hi"],
+        "inLanguage": ["en-IN", "hi-IN"],
+        "publisher": {"@id": ids["store"]},
+    }
+    if ids["base"]:
+        node["url"] = ids["base"]
+        node["potentialAction"] = {
+            "@type": "SearchAction",
+            "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": f"{ids['base']}products/?q={{search_term_string}}",
+            },
+            "query-input": "required name=search_term_string",
+        }
+    return node
+
+
+def schema_store():
+    ids = schema_ids()
+    base = ids["base"]
+    store = {
+        "@type": "HardwareStore",
+        "@id": ids["store"],
+        "name": SHOP["name"],
+        "alternateName": SHOP["name_hi"],
+        "foundingDate": str(SHOP["since"]),
+        "description": (
+            f"Wholesale iron and hardware merchant in {SHOP['street']}, {SHOP['city']}, since {SHOP['since']}, "
+            "serving hardware retailers, contractors, builders, fabricators, and carpenters across Kota and Hadoti."
+        ),
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": SHOP["street"],
+            "addressLocality": SHOP["city"],
+            "addressRegion": SHOP["state"],
+            "postalCode": SHOP["pincode"],
+            "addressCountry": "IN",
+        },
+        "geo": {"@type": "GeoCoordinates", "latitude": SHOP["lat"], "longitude": SHOP["lng"]},
+        "openingHours": "Mo-Sa 11:00-20:20",
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "11:00",
+            "closes": "20:20",
+        }],
+        "contactPoint": [{
+            "@type": "ContactPoint",
+            "contactType": "Wholesale quotes on WhatsApp",
+            "telephone": SHOP["whatsapp_e164"],
+            "url": f"https://wa.me/{SHOP['whatsapp']}",
+            "availableLanguage": ["English", "Hindi"],
+        }],
+        "areaServed": (
+            [{"@type": "City", "name": c} for c in SHOP["area_served"]]
+            + [{"@type": "AdministrativeArea", "name": "Hadoti, Rajasthan"}]
+        ),
+        "paymentAccepted": SHOP["payment_accepted"],
+        "currenciesAccepted": "INR",
+        "knowsAbout": [c["name"] for c in DATA["categories"]] + SHOP["brands"],
+        "hasMap": SHOP["maps_place"],
+        "image": f"{base}assets/img/visiting-card.webp" if base else "assets/img/visiting-card.webp",
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Wholesale Iron & Hardware Catalogue",
+            **({"url": f"{base}products/"} if base else {}),
+            "itemListElement": [
+                {
+                    "@type": "OfferCatalog",
+                    "name": c["name"],
+                    "description": c["blurb"],
+                    **({"url": f"{base}products/#{c['id']}"} if base else {}),
+                }
+                for c in DATA["categories"]
+            ],
+        },
+    }
+    if base:
+        store["url"] = base
+    return store
+
+
+def schema_faq(faqs):
+    ids = schema_ids()
+    node = {
+        "@type": "FAQPage",
+        "@id": ids["faqpage"],
+        "isPartOf": {"@id": ids["website"]},
+        "about": {"@id": ids["store"]},
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": item["question"],
+                "acceptedAnswer": {"@type": "Answer", "text": item["answer"]},
+            }
+            for item in faqs
+        ],
+    }
+    if ids["base"]:
+        node["url"] = f"{ids['base']}#faq"
+    return node
+
+
+def render_faq_section(faqs):
+    cards = "".join(
+        f'''<article class="faq-item" id="faq-{e(item["id"])}">
+  <h3>{e(item["question"])}</h3>
+  <p>{e(item["answer"])}</p>
+</article>'''
+        for item in faqs
+    )
+    return f'''<section class="section alt" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="kicker">Frequently asked questions</p><h2>Common buyer questions</h2></div>
+      <a class="btn btn-wa" href="{wa_link('Namaste, I have a question about a wholesale hardware order.')}" target="_blank" rel="noopener">{icon("wa")}Ask on WhatsApp</a>
+    </div>
+    <div class="faq-grid">{cards}</div>
+  </div>
+</section>'''
+
+
 def contact_buttons(text, cls="", depth=0, secondary="directions"):
     if secondary == "visit":
         second = f'<a class="btn btn-ghost" href="{"../" * depth}#visit">{icon("store")}Visit the shop</a>'
@@ -245,6 +423,7 @@ def hours_table():
 
 # ---------------------------------------------------------------- pages
 def page_home():
+    faqs = resolve_faqs()
     featured = [p for p in PRODUCTS if p["featured"]]
     mosaic_ids = ["gi-wire", "hammers", "chipboard-screws", "spanners"]
     by_slug = {p["slug"]: p for p in PRODUCTS}
@@ -307,7 +486,7 @@ def page_home():
       <ol class="steps">
         <li><span class="n">1</span><span><strong>Send your list</strong>WhatsApp the items, sizes and quantities you need.</span></li>
         <li><span class="n">2</span><span><strong>Get today's rate</strong>We reply with wholesale rates and stock. Iron rates move daily.</span></li>
-        <li><span class="n">3</span><span><strong>Collect from the shop</strong>Your order is packed and ready at Bartan Bazar, Rampura.</span></li>
+        <li><span class="n">3</span><span><strong>Collect or request dispatch</strong>Pick up from our {e(SHOP['street'])} shop or request local tempo/transport dispatch (freight extra).</span></li>
       </ol>
       <a class="btn btn-wa" href="{wa_quote}" target="_blank" rel="noopener">{icon("list")}Send your requirement list</a>
     </div>
@@ -382,25 +561,14 @@ def page_home():
     </div>
     <div class="map"><iframe title="Map showing {e(SHOP['name'])} in Rampura, Kota" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
-</section>'''
+</section>
+{render_faq_section(faqs)}'''
     jsonld = {
-        "@context": "https://schema.org", "@type": "HardwareStore", "name": SHOP["name"],
-        "alternateName": SHOP["name_hi"], "foundingDate": str(SHOP["since"]),
-        "description": f"Wholesale iron and hardware merchant in Rampura, Kota, since {SHOP['since']}.",
-        "address": {"@type": "PostalAddress", "streetAddress": SHOP["street"], "addressLocality": SHOP["city"],
-                    "addressRegion": SHOP["state"], "postalCode": SHOP["pincode"], "addressCountry": "IN"},
-        "geo": {"@type": "GeoCoordinates", "latitude": SHOP["lat"], "longitude": SHOP["lng"]},
-        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "11:00", "closes": "20:20"}],
-        "hasMap": SHOP["maps_place"],
-        "image": "assets/img/visiting-card.webp",
+        "@context": "https://schema.org",
+        "@graph": [schema_website(), schema_store(), schema_faq(faqs)],
     }
-    if SITE_URL:
-        jsonld["url"] = SITE_URL + "/"
-        jsonld["image"] = f"{SITE_URL}/assets/img/visiting-card.webp"
-    return layout(title=f"{SHOP['name']} | Wholesale Iron & Hardware Merchant since {SHOP['since']}, Rampura, Kota",
-                  desc=f"Wholesale iron & hardware merchant since {SHOP['since']} in Bartan Bazar, Rampura, Kota: GI & black binding wire, nails, screws in all sizes, hammers, chisels, spanners, wire brushes, welding rods and machines. Bulk orders welcome.",
+    return layout(title=f"{SHOP['name']} | Wholesale Iron & Hardware, Kota",
+                  desc=f"Wholesale iron & hardware merchant since {SHOP['since']} in Rampura, {SHOP['city']}: binding wire, nails, screws, hand tools, power tools, welding rods & fasteners.",
                   body=body, depth=0, active="home", path="", jsonld=jsonld, og_image="assets/img/visiting-card.webp")
 
 
@@ -422,13 +590,44 @@ def page_catalogue():
 </section>
 <section class="section tight">
   <div class="wrap">
+    <h2 class="sr">All wholesale products</h2>
     <div class="grid" id="catalogue">{"".join(product_card(p, 1) for p in PRODUCTS)}</div>
     <p class="empty" id="empty" hidden>No match on the website. We probably still have it. <a href="{wa_link('Namaste, do you have this item?')}" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
   </div>
 </section>'''
-    return layout(title=f"Products | {SHOP['name']}, Kota",
-                  desc="Wholesale wire, nails, screws in all sizes, hand tools, machines, welding supplies and general hardware from Madanlal Mohanlal & Sons, Rampura, Kota.",
-                  body=body, depth=1, active="products", path="products/")
+    ids = schema_ids()
+    base = ids["base"]
+    title = f"Wholesale Hardware Products | {SHOP['name']}, Kota"
+    desc = f"Wholesale wire, nails, screws in all sizes, hand tools, power tools, welding supplies & hardware from {SHOP['name']}, Rampura, {SHOP['city']}."
+    list_id = f"{base}products/#list"
+    collection_page = {
+        "@type": "CollectionPage",
+        "@id": f"{base}products/#webpage",
+        "name": title,
+        "description": desc,
+        "isPartOf": {"@id": ids["website"]},
+        "about": {"@id": ids["store"]},
+        "mainEntity": {"@id": list_id},
+        **({"url": f"{base}products/"} if base else {}),
+    }
+    item_list = {
+        "@type": "ItemList",
+        "@id": list_id,
+        "numberOfItems": len(PRODUCTS),
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": i + 1,
+                "name": p["name"],
+                **({"url": f"{base}products/{p['slug']}/"} if base else {}),
+            }
+            for i, p in enumerate(PRODUCTS)
+        ],
+    }
+    crumbs = [("Home", ""), ("Products", "products/")]
+    jsonld = {"@context": "https://schema.org", "@graph": [collection_page, item_list, schema_breadcrumbs(crumbs)]}
+    return layout(title=title, desc=desc, body=body, depth=1, active="products", path="products/",
+                  jsonld=jsonld, og_image="assets/img/visiting-card.webp")
 
 
 def page_product(p):
@@ -489,14 +688,29 @@ def page_product(p):
     </nav>
   </div>
 </section>'''
-    crumbs = [("Home", ""), ("Products", "products/"), (p["name"], f"products/{p['slug']}/")]
-    jsonld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": n, **({"item": f"{SITE_URL}/{u}"} if SITE_URL else {})}
-        for i, (n, u) in enumerate(crumbs)]}
-    return layout(title=f"{p['name']} ({p['hi']}) wholesale in Kota | {SHOP['name']}",
-                  desc=f"{p['summary']} Wholesale and bulk supply from {SHOP['name']}, Bartan Bazar, Rampura, Kota.",
-                  body=body, depth=depth, active="products", path=f"products/{p['slug']}/", jsonld=jsonld,
-                  og_image=f"assets/img/products/{p['slug']}-1.webp" if p["images"] else None)
+    ids = schema_ids()
+    base = ids["base"]
+    title = f"{p['name']} ({p['hi']}) — Wholesale in {SHOP['city']}"
+    desc = f"{p['summary']} Wholesale in {SHOP['city']} · {SHOP['name']}."
+    crumbs = [("Home", ""), ("Products", "products/"), (cat["name"], f"products/#{cat['id']}"), (p["name"], f"products/{p['slug']}/")]
+    og_image = f"assets/img/products/{p['slug']}-1.webp" if p["images"] else "assets/img/visiting-card.webp"
+    item_page = {
+        "@type": "ItemPage",
+        "@id": f"{base}products/{p['slug']}/#webpage",
+        "name": title,
+        "description": desc,
+        "isPartOf": {"@id": ids["website"]},
+        "about": {"@id": ids["store"]},
+        **({"url": f"{base}products/{p['slug']}/"} if base else {}),
+    }
+    if p["images"] and base:
+        item_page["primaryImageOfPage"] = {
+            "@type": "ImageObject",
+            "url": f"{base}{og_image}",
+        }
+    jsonld = {"@context": "https://schema.org", "@graph": [item_page, schema_breadcrumbs(crumbs)]}
+    return layout(title=title, desc=desc, body=body, depth=depth, active="products", path=f"products/{p['slug']}/",
+                  jsonld=jsonld, og_image=og_image)
 
 
 def page_404():
@@ -506,7 +720,8 @@ def page_404():
 <div class="cta-row center"><a class="btn btn-accent" href="/">Go to home</a><a class="btn btn-ghost" href="/products/">See products</a></div>
 </div></section>'''
     # 404 is served from any path, so it uses root-absolute asset links.
-    html = layout(title=f"Page not found | {SHOP['name']}", desc="Page not found.", body=body, depth=0, active="", path="404.html")
+    html = layout(title=f"Page not found | {SHOP['name']}", desc="Page not found.", body=body, depth=0, active="",
+                  path="404.html", canonical=False, noindex=True)
     return (html.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
                 .replace('href="products/', 'href="/products/').replace('href="./"', 'href="/"').replace('href="#', 'href="/#'))
 

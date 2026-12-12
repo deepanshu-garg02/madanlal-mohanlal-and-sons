@@ -1,6 +1,6 @@
 # Madanlal Mohanlal & Sons — website
 
-Website for **Madanlal Mohanlal & Sons** (मदनलाल मोहनलाल एण्ड सन्स), a wholesale iron & hardware merchant (est. 1972) in Bartan Bazar, Rampura, Kota.
+Website for **Madanlal Mohanlal & Sons** (मदनलाल मोहनलाल एण्ड सन्स), a wholesale iron & hardware merchant (est. 1972) in Bartan Bazar / Bahadur Bazar, Rampura, Kota.
 
 Live: https://madanlal-mohanlal-and-sons.pages.dev (Cloudflare Pages project `madanlal-mohanlal-and-sons`).
 
@@ -17,8 +17,10 @@ assets/css/styles.css       all styles; light/dark theme tokens at the top
 assets/js/main.js           theme toggle, mobile menu, gallery, catalogue filter
 assets/img/products/        refined product photos (WebP)
 data/products.json          single source of truth: categories + products
-tools/build.py              generates all HTML from products.json (stdlib only)
+data/faqs.json              single source of truth: buyer FAQs (page + FAQPage JSON-LD)
+tools/build.py              generates all HTML from products.json + faqs.json (stdlib only)
 tools/process_images.py     refines raw shop photos into WebP (needs Pillow)
+tools/validate_seo.py       validates JSON-LD, FAQ parity, canonicals, and sitemap locally
 ```
 
 ## Editing products

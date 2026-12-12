@@ -245,6 +245,8 @@ address { font-style: normal; font-size: 1.08rem; margin-bottom: 18px; }
 
 /* responsive */
 @media (max-width: 960px) {
+  .header-in { gap: 12px; }
+  .nav a { padding: 8px 9px; font-size: .95rem; }
   .hero-in, .about, .visit, .product { grid-template-columns: 1fr; }
   .gallery { position: static; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -523,3 +525,17 @@ address { font-style: normal; font-size: 1.08rem; margin-bottom: 18px; }
 }
 .cat .hi { color: var(--accent); font-weight: 600; }
 .note-hi { color: var(--accent); font-weight: 500; }
+
+/* ---- v8: FAQ section ---- */
+.faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.faq-item {
+  padding: 22px 24px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.faq-item h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; }
+.faq-item p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.58; }
+@media (max-width: 760px) {
+  .faq-grid { grid-template-columns: 1fr; }
+  .faq-item { padding: 18px 20px; }
+}
