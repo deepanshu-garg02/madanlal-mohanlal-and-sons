@@ -14,7 +14,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
 FAQS_RAW = json.loads((ROOT / "data" / "faqs.json").read_text(encoding="utf-8"))
-ASSET_V = "11"  # bump when CSS/JS change so browsers fetch fresh copies
+ASSET_V = "13"  # bump when CSS/JS change so browsers fetch fresh copies
+SITE_VERSION = "1.4.0"  # shown in the footer and tracked in CHANGELOG.md
 SITE_URL = "https://madanlal-mohanlal-and-sons.pages.dev"  # enables sitemap + canonical
 
 SHOP = {
@@ -193,7 +194,7 @@ def footer(depth):
       <span class="open-badge" data-open-status hidden></span>
     </div>
   </div>
-  <div class="wrap f-bottom"><span>© <span data-year>2026</span> {e(SHOP['name'])}, Kota · Est. {SHOP['since']}</span><span>Wholesale rates on bulk orders. Rates change daily.</span></div>
+  <div class="wrap f-bottom"><span>© <span data-year>2026</span> {e(SHOP['name'])}, Kota · Est. {SHOP['since']} · v{e(SITE_VERSION)}</span><span>Wholesale rates on bulk orders. Rates change daily.</span></div>
 </footer>
 <a class="wa-float" href="{wa_link('Namaste, I want a wholesale quote for some hardware items.')}" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">{icon("wa")}</a>'''
 

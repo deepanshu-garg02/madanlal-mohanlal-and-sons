@@ -27,6 +27,7 @@ _headers                    Cloudflare Pages HTTP cache & security headers
 _redirects                  Cloudflare Pages 301 redirects for non-site repo files
 .gitignore                  Excludes OS/Python artifacts, .venv/, Wrangler files, and company-brand-kit/
 README.md                   Short repository overview
+CHANGELOG.md                Release history & version mapping (redirected 301 -> / in production)
 AGENTS.md                   Comprehensive AI agent reference (redirected 301 -> / in production)
 CLAUDE.md                   Claude Code entrypoint importing @AGENTS.md (redirected 301 -> / in production)
 
@@ -84,7 +85,7 @@ arch/                       Architecture & design specs (redirected 301 -> / in 
 
 1. **Never edit generated HTML/XML manually:** Always edit `data/products.json`, `data/faqs.json`, `tools/build.py`, `assets/css/styles.css`, or `assets/js/main.js`, then run `python tools/build.py` and `python tools/validate_seo.py`.
 2. **`products/` is wiped on every build:** `tools/build.py` calls `shutil.rmtree(ROOT / "products")` before writing pages. Never put hand-authored assets inside `products/`.
-3. **Cache busting (`ASSET_V`):** `_headers` serves `/assets/css/*` and `/assets/js/*` with `Cache-Control: public, max-age=31536000, immutable`. Whenever you edit `assets/css/styles.css` or `assets/js/main.js`, bump `ASSET_V` in `tools/build.py` (currently `"11"`) before running `build.py`.
+3. **Cache busting (`ASSET_V`) & release version (`SITE_VERSION`):** `_headers` serves `/assets/css/*` and `/assets/js/*` with `Cache-Control: public, max-age=31536000, immutable`. Whenever you edit `assets/css/styles.css` or `assets/js/main.js`, bump `ASSET_V` in `tools/build.py` (currently `"13"`) before running `build.py`; update `SITE_VERSION` (currently `"1.4.0"`) and `CHANGELOG.md` for releases.
 4. **Shop hours synchronization:** Opening hours appear in `SHOP` inside `tools/build.py` **and** are evaluated client-side in IST (`UTC+5:30`) inside `assets/js/main.js` (`day !== 0 && mins >= 660 && mins < 1220`). Update both if shop timings change.
 5. **Hero mosaic invariant:** `page_home()` uses `mosaic_ids = ["gi-wire", "hammers", "chipboard-screws", "spanners"]`. Every slug in `mosaic_ids` must remain present in `data/products.json` with at least one image.
 6. **Product images & raw source provenance:**

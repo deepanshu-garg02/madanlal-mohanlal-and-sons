@@ -20,7 +20,7 @@
 
 ### Cache Busting CSS/JS (`ASSET_V`)
 
-Because CSS and JS are cached as `immutable` for 1 year, whenever you edit [assets/css/styles.css](../assets/css/styles.css) or [assets/js/main.js](../assets/js/main.js), increment `ASSET_V` in [tools/build.py](../tools/build.py#L17) (currently `"11"`) before rebuilding.
+Because CSS and JS are cached as `immutable` for 1 year, whenever you edit [assets/css/styles.css](../assets/css/styles.css) or [assets/js/main.js](../assets/js/main.js), increment `ASSET_V` in [tools/build.py](../tools/build.py#L17) (currently `"13"`) before rebuilding. Also update `SITE_VERSION` (currently `"1.4.0"`) and [CHANGELOG.md](../CHANGELOG.md) when cutting a release.
 
 ### Replacing Existing `.webp` Filenames
 
@@ -34,7 +34,7 @@ Cloudflare Pages serves every tracked file in the repo root. [_redirects](../_re
 - `/data/*` -> `/`
 - `/docs/*` -> `/`
 - `/arch/*` -> `/`
-- `/README.md`, `/AGENTS.md`, `/CLAUDE.md`, `/.gitignore` -> `/`
+- `/README.md`, `/CHANGELOG.md`, `/AGENTS.md`, `/CLAUDE.md`, `/.gitignore` -> `/`
 
 Whenever you add a new top-level non-site folder or file that is tracked in Git, add a matching `301` rule to [_redirects](../_redirects).
 
