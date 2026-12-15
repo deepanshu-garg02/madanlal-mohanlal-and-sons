@@ -2,5 +2,9 @@
 # (Pages _redirects only supports 200/301/302/303/307/308, so a 404 rule is ignored.)
 /tools/*      /  301
 /data/*       /  301
+/docs/*       /  301
+/arch/*       /  301
 /README.md    /  301
+/AGENTS.md    /  301
+/CLAUDE.md    /  301
 /.gitignore   /  301

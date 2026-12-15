@@ -49,24 +49,69 @@
 
   // ---- product gallery
   var mainImg = document.getElementById("main-img");
-  document.querySelectorAll(".thumb").forEach(function (t) {
+  var mainVideo = document.getElementById("main-video");
+  var thumbs = document.querySelectorAll(".thumb");
+  var swapTimer = null;
+  function setActiveThumb(activeThumb) {
+    thumbs.forEach(function (o) {
+      var on = o === activeThumb;
+      o.classList.toggle("is-on", on);
+      o.setAttribute("aria-pressed", String(on));
+    });
+  }
+  thumbs.forEach(function (t) {
     t.addEventListener("click", function () {
-      if (!mainImg || mainImg.getAttribute("src") === t.dataset.full) return;
+      if (t.dataset.video) {
+        if (!mainVideo) return;
+        clearTimeout(swapTimer);
+        if (mainImg) {
+          mainImg.classList.remove("swap");
+          mainImg.hidden = true;
+        }
+        if (mainVideo.getAttribute("src") !== t.dataset.video) {
+          mainVideo.src = t.dataset.video;
+        }
+        if (t.dataset.poster && mainVideo.getAttribute("poster") !== t.dataset.poster) {
+          mainVideo.poster = t.dataset.poster;
+        }
+        mainVideo.setAttribute("aria-label", t.dataset.label || "Product video");
+        mainVideo.preload = "metadata";
+        mainVideo.hidden = false;
+        setActiveThumb(t);
+        if (!reduceMotion) {
+          var playPromise = mainVideo.play();
+          if (playPromise && typeof playPromise.catch === "function") playPromise.catch(function () {});
+        }
+        return;
+      }
+      if (!mainImg) return;
+      var wasVideo = mainVideo && !mainVideo.hidden;
+      if (mainVideo) {
+        mainVideo.pause();
+        mainVideo.hidden = true;
+      }
+      mainImg.hidden = false;
+      setActiveThumb(t);
+      if (!wasVideo && mainImg.getAttribute("src") === t.dataset.full) return;
+      if (mainImg.getAttribute("src") === t.dataset.full) {
+        mainImg.alt = t.dataset.alt;
+        mainImg.classList.remove("swap");
+        return;
+      }
       var swapIn = function () { mainImg.classList.remove("swap"); };
-      if (reduceMotion) { mainImg.src = t.dataset.full; mainImg.alt = t.dataset.alt; }
-      else {
+      if (reduceMotion) {
+        mainImg.src = t.dataset.full;
+        mainImg.alt = t.dataset.alt;
+      } else {
+        clearTimeout(swapTimer);
         mainImg.classList.add("swap");
-        setTimeout(function () {
+        swapTimer = setTimeout(function () {
           mainImg.addEventListener("load", swapIn, { once: true });
           mainImg.src = t.dataset.full;
           mainImg.alt = t.dataset.alt;
           if (mainImg.complete) swapIn();
         }, 180);
       }
-      document.querySelectorAll(".thumb").forEach(function (o) {
-        o.classList.toggle("is-on", o === t);
-        o.setAttribute("aria-pressed", String(o === t));
-      });
     });
   });
 

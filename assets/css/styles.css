@@ -203,10 +203,15 @@ address { font-style: normal; font-size: 1.08rem; margin-bottom: 18px; }
 .gallery { position: sticky; top: 92px; }
 .frame { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
 .frame img { width: 100%; height: 100%; object-fit: contain; }
+.frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #0f0e0c; }
+.frame img[hidden], .frame video[hidden] { display: none; }
 .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 10px; }
-.thumb { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: var(--surface-2); aspect-ratio: 4 / 3; }
+.thumb { position: relative; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: var(--surface-2); aspect-ratio: 4 / 3; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb.is-on { border-color: var(--accent); }
+.thumb-play { position: absolute; inset: 0; margin: auto; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgb(15 12 8 / .72); color: #fff; border: 1.5px solid rgb(255 255 255 / .85); box-shadow: 0 2px 8px rgb(0 0 0 / .35); pointer-events: none; transition: background-color .2s, transform .2s; }
+.thumb-play .ic { width: 16px; height: 16px; margin-left: 2px; }
+.thumb-video:hover .thumb-play, .thumb-video.is-on .thumb-play { background: var(--accent); border-color: #fff; transform: scale(1.06); }
 .p-info h1 { margin: 12px 0 2px; font-size: clamp(1.9rem, 4vw, 2.8rem); }
 .p-hi { font-size: 1.25rem; font-weight: 600; color: var(--steel); margin-bottom: 14px; }
 .mini { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }

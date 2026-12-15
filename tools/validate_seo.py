@@ -64,8 +64,14 @@ class PageInspector(HTMLParser):
                 self.canonical = href
             if "stylesheet" in rel or "icon" in rel:
                 self._record_asset(href)
-        if tag in ("img", "script") and attr.get("src"):
+        if tag in ("img", "script", "video", "source") and attr.get("src"):
             self._record_asset(attr["src"] or "")
+        if tag == "video" and attr.get("poster"):
+            self._record_asset(attr["poster"] or "")
+        if tag == "button":
+            for k in ("data-full", "data-video", "data-poster"):
+                if attr.get(k):
+                    self._record_asset(attr[k] or "")
         if tag == "img":
             self.imgs.append(attr)
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):

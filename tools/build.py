@@ -14,7 +14,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
 FAQS_RAW = json.loads((ROOT / "data" / "faqs.json").read_text(encoding="utf-8"))
-ASSET_V = "10"  # bump when CSS/JS change so browsers fetch fresh copies
+ASSET_V = "11"  # bump when CSS/JS change so browsers fetch fresh copies
 SITE_URL = "https://madanlal-mohanlal-and-sons.pages.dev"  # enables sitemap + canonical
 
 SHOP = {
@@ -81,6 +81,7 @@ ICON = {
     "saw": '<path d="M3 14l11-11 7 7-11 11H3v-7zM7 14l3 3M10 11l3 3M13 8l3 3"/>',
     "list": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
     "download": '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+    "play": '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',
     "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-3-5.5"/>',
 }
 
@@ -107,6 +108,10 @@ def illustration(kind, label):
 # ---------------------------------------------------------------- helpers
 def img_base(p, i, depth, small=False):
     return f"{'../' * depth}assets/img/products/{p['slug']}-{i}{'-sm' if small else ''}.webp"
+
+
+def video_base(filename, depth):
+    return f"{'../' * depth}assets/video/{filename}"
 
 
 def wa_link(text):
@@ -633,13 +638,38 @@ def page_catalogue():
 def page_product(p):
     depth = 2
     cat = CATS[p["category"]]
-    if p["images"]:
-        n = len(p["images"])
-        main = f'<img id="main-img" src="{img_base(p, 1, depth)}" alt="{e(p["name"])}, photo 1 of {n}" decoding="async">'
-        thumbs = "" if n == 1 else '<div class="thumbs">' + "".join(
+    images = p.get("images", [])
+    videos = p.get("videos", [])
+    if images or videos:
+        n = len(images)
+        stage = []
+        if images:
+            stage.append(f'<img id="main-img" src="{img_base(p, 1, depth)}" alt="{e(p["name"])}, photo 1 of {n}" decoding="async">')
+        if videos:
+            v0 = videos[0]
+            v0_label = v0.get("label") or f"{p['name']} video"
+            preload = "none" if images else "metadata"
+            hidden = " hidden" if images else ""
+            stage.append(
+                f'<video id="main-video" src="{video_base(v0["file"], depth)}" poster="{video_base(v0["poster"], depth)}" '
+                f'controls muted playsinline preload="{preload}" aria-label="{e(v0_label)}"{hidden}></video>'
+            )
+        thumb_btns = [
             f'<button type="button" class="thumb{" is-on" if i == 1 else ""}" data-full="{img_base(p, i, depth)}" data-alt="{e(p["name"])}, photo {i} of {n}" aria-label="Show photo {i}" aria-pressed="{"true" if i == 1 else "false"}"><img src="{img_base(p, i, depth, True)}" alt="" loading="lazy" width="640" height="480"></button>'
-            for i in range(1, n + 1)) + "</div>"
-        gallery = f'<div class="gallery"><div class="frame">{main}</div>{thumbs}</div>'
+            for i in range(1, n + 1)
+        ]
+        for j, v in enumerate(videos, start=1):
+            label = v.get("label") or f"{p['name']} video {j}"
+            active_v = n == 0 and j == 1
+            vid_src = video_base(v["file"], depth)
+            poster_src = video_base(v["poster"], depth)
+            thumb_btns.append(
+                f'<button type="button" class="thumb thumb-video{" is-on" if active_v else ""}" data-video="{vid_src}" data-poster="{poster_src}" '
+                f'data-label="{e(label)}" title="{e(label)}" aria-label="Play video: {e(label)}" aria-pressed="{"true" if active_v else "false"}">'
+                f'<img src="{poster_src}" alt="" loading="lazy" width="640" height="480"><span class="thumb-play" aria-hidden="true">{icon("play")}</span></button>'
+            )
+        thumbs = "" if len(thumb_btns) <= 1 else '<div class="thumbs">' + "".join(thumb_btns) + "</div>"
+        gallery = f'<div class="gallery"><div class="frame">{"".join(stage)}</div>{thumbs}</div>'
     else:
         gallery = f'<div class="gallery"><div class="frame">{illustration(p.get("icon", "screw"), p["name"])}</div></div>'
     variants = "".join(f"<li>{e(v)}</li>" for v in p["variants"])
